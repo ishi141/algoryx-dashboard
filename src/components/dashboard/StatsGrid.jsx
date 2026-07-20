@@ -38,7 +38,7 @@ const stats = [
 
 const StatsGrid = () => {
   return (
-    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
       {stats.map((stat, idx) => {
         const Icon = stat.icon;
         return (
@@ -64,7 +64,7 @@ const StatsGrid = () => {
                   <ArrowUp size={12} className="mr-0.5" />
                   {stat.change}
                 </span>
-                <span className="text-xs text-slate-500">{stat.period}</span>
+                <span className="text-xs text-slate-500 truncate max-w-[80px]">{stat.period}</span>
               </div>
 
               <svg className="w-20 h-8 overflow-visible" viewBox="0 0 180 30">

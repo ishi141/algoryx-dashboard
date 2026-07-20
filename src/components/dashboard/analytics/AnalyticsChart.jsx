@@ -24,7 +24,7 @@ const datasets = {
     '30D': [
       { name: 'May 2', value: 24000 },
       { name: 'May 7', value: 38000 },
-      { name: 'May 12', value: 29000 }, // Gentle natural drop
+      { name: 'May 12', value: 29000 },
       { name: 'May 17', value: 48000 },
       { name: 'May 22', value: 54000 },
       { name: 'May 27', value: 68000 },
@@ -113,37 +113,30 @@ const AnalyticsChart = () => {
   };
 
   return (
-    <div className="bg-[#12131b] border border-slate-800/80 rounded-2xl p-6 space-y-6">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <h3 className="text-lg font-bold text-white tracking-tight">
+    <div className="bg-[#12131b] border border-slate-800/80 rounded-2xl p-4 sm:p-6 space-y-6">
+      <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-4">
+        <div className="flex flex-col sm:flex-row sm:items-center gap-4">
+          <h3 className="text-lg font-bold text-white tracking-tight shrink-0">
             {metric} Overview
           </h3>
-          <div className="flex items-center gap-1 mt-2 bg-[#0b0c10] p-1 rounded-xl border border-slate-800/80 w-fit">
-            <button
-              onClick={() => setMetric('Revenue')}
-              className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
-                metric === 'Revenue'
-                  ? 'bg-purple-600 text-white shadow'
-                  : 'text-slate-400 hover:text-white'
-              }`}
-            >
-              Revenue
-            </button>
-            <button
-              onClick={() => setMetric('Orders')}
-              className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
-                metric === 'Orders'
-                  ? 'bg-purple-600 text-white shadow'
-                  : 'text-slate-400 hover:text-white'
-              }`}
-            >
-              Orders
-            </button>
+          <div className="flex items-center gap-1 bg-[#0b0c10] p-1 rounded-xl border border-slate-800/80 w-fit">
+            {['Revenue', 'Orders'].map((m) => (
+              <button
+                key={m}
+                onClick={() => setMetric(m)}
+                className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
+                  metric === m
+                    ? 'bg-purple-600 text-white shadow'
+                    : 'text-slate-400 hover:text-white'
+                }`}
+              >
+                {m}
+              </button>
+            ))}
           </div>
         </div>
 
-        <div className="flex items-center gap-1 bg-[#0b0c10] p-1 rounded-xl border border-slate-800/80">
+        <div className="flex items-center gap-1 bg-[#0b0c10] p-1 rounded-xl border border-slate-800/80 w-fit">
           {['7D', '30D', '90D', '1Y'].map((tf) => (
             <button
               key={tf}
@@ -167,7 +160,7 @@ const AnalyticsChart = () => {
         <ResponsiveContainer width="100%" height="100%">
           <AreaChart
             data={currentData}
-            margin={{ top: 10, right: 10, left: -15, bottom: 0 }}
+            margin={{ top: 10, right: 10, left: -20, bottom: 0 }}
           >
             <defs>
               <linearGradient id="colorMetric" x1="0" y1="0" x2="0" y2="1">
@@ -180,13 +173,14 @@ const AnalyticsChart = () => {
               dataKey="name"
               axisLine={false}
               tickLine={false}
-              tick={{ fill: '#64748b', fontSize: 12 }}
+              tick={{ fill: '#64748b', fontSize: 10 }}
               dy={10}
+              minTickGap={10}
             />
             <YAxis
               axisLine={false}
               tickLine={false}
-              tick={{ fill: '#64748b', fontSize: 12 }}
+              tick={{ fill: '#64748b', fontSize: 10 }}
               tickFormatter={formatYAxis}
             />
             <Tooltip

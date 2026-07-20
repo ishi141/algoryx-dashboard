@@ -21,8 +21,8 @@ const item = {
 
 const Projects = () => {
   return (
-    <div className="p-8 space-y-6 bg-[#0d0e12] min-h-screen text-slate-200">
-      <div className="flex items-center justify-between">
+    <div className="p-4 sm:p-8 space-y-6 bg-[#0d0e12] min-h-screen text-slate-200">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl font-bold text-white tracking-tight">Project Management</h1>
           <p className="text-xs text-slate-400 mt-1">Track sprint progress, deliverables, and assigned team members.</p>
@@ -30,13 +30,12 @@ const Projects = () => {
         <motion.button 
           whileHover={{ scale: 1.03 }}
           whileTap={{ scale: 0.97 }}
-          className="flex items-center gap-2 bg-purple-600 hover:bg-purple-500 text-white text-xs font-semibold px-4 py-2.5 rounded-xl shadow-lg shadow-purple-600/30 transition-all border border-purple-500/30"
+          className="flex items-center justify-center gap-2 bg-purple-600 hover:bg-purple-500 text-white text-xs font-semibold px-4 py-2.5 rounded-xl shadow-lg shadow-purple-600/30 transition-all border border-purple-500/30 w-full sm:w-auto"
         >
           <Plus size={16} /> Create Project
         </motion.button>
       </div>
 
-      {/* 3-Column Grid for Better Horizontal Balance */}
       <motion.div 
         variants={container}
         initial="hidden"
@@ -52,10 +51,10 @@ const Projects = () => {
           >
             <div className="space-y-3">
               <div className="flex items-start justify-between gap-2">
-                <span className="text-[10px] text-purple-400 font-mono uppercase bg-purple-500/10 px-2 py-0.5 rounded border border-purple-500/20">
+                <span className="text-[10px] text-purple-400 font-mono uppercase bg-purple-500/10 px-2 py-0.5 rounded border border-purple-500/20 truncate">
                   {p.category}
                 </span>
-                <span className={`text-[10px] font-semibold px-2 py-0.5 rounded-full ${
+                <span className={`text-[10px] font-semibold px-2 py-0.5 rounded-full shrink-0 ${
                   p.status === 'Completed' ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/20' : 'bg-amber-500/10 text-amber-400 border border-amber-500/20'
                 }`}>
                   {p.status}

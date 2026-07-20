@@ -17,21 +17,20 @@ const Users = () => {
   );
 
   return (
-    <div className="p-8 space-y-6 bg-[#0d0e12] min-h-screen text-slate-200">
+    <div className="p-4 sm:p-8 space-y-6 bg-[#0d0e12] min-h-screen text-slate-200">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl font-bold text-white tracking-tight">Users Management</h1>
           <p className="text-xs text-slate-400 mt-1">Manage team roles, access permissions, and account statuses.</p>
         </div>
-        <button className="flex items-center gap-2 bg-purple-600 hover:bg-purple-700 text-white text-xs font-semibold px-4 py-2.5 rounded-xl shadow-lg shadow-purple-600/30 transition-all">
+        <button className="flex items-center justify-center gap-2 bg-purple-600 hover:bg-purple-700 text-white text-xs font-semibold px-4 py-2.5 rounded-xl shadow-lg shadow-purple-600/30 transition-all w-full sm:w-auto">
           <UserPlus size={16} /> Add New User
         </button>
       </div>
 
       <div className="bg-[#12131b] border border-slate-800/80 rounded-2xl overflow-hidden">
-        {/* Working Search Bar */}
         <div className="p-4 border-b border-slate-800/80">
-          <div className="relative w-72">
+          <div className="relative w-full sm:w-72">
             <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
             <input
               type="text"
@@ -43,9 +42,8 @@ const Users = () => {
           </div>
         </div>
 
-        {/* Table */}
         <div className="overflow-x-auto">
-          <table className="w-full text-left text-xs">
+          <table className="w-full text-left text-xs min-w-[600px]">
             <thead className="bg-[#0b0c10] text-slate-400 uppercase tracking-wider text-[10px]">
               <tr>
                 <th className="px-6 py-3.5">User</th>
@@ -59,7 +57,7 @@ const Users = () => {
               {filteredUsers.map((user) => (
                 <tr key={user.id} className="hover:bg-[#181a26] transition-colors">
                   <td className="px-6 py-4 flex items-center gap-3">
-                    <div className="w-8 h-8 rounded-full bg-purple-600/20 text-purple-400 border border-purple-500/30 flex items-center justify-center font-bold text-xs">
+                    <div className="w-8 h-8 rounded-full bg-purple-600/20 text-purple-400 border border-purple-500/30 flex items-center justify-center font-bold text-xs shrink-0">
                       {user.name.charAt(0)}
                     </div>
                     <div>

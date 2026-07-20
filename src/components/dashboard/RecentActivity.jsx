@@ -11,9 +11,9 @@ const activities = [
 
 const RecentActivity = () => {
   return (
-    <div className="bg-[#12131b]/90 border border-slate-800/80 rounded-2xl p-6 h-full flex flex-col">
-      {/* Header Container - Compact Spacing */}
-      <div className="flex items-center justify-between mb-4">
+    <div className="bg-[#12131b]/90 border border-slate-800/80 rounded-2xl p-6 h-auto lg:h-full flex flex-col">
+      {/* Header Container */}
+      <div className="flex items-center justify-between mb-6">
         <h2 className="text-base font-bold text-white tracking-tight">Recent Activity</h2>
         <button className="text-xs text-purple-400 hover:text-purple-300 font-semibold transition-colors">
           View All
@@ -21,14 +21,14 @@ const RecentActivity = () => {
       </div>
 
       {/* Activity List Container */}
-      <div className="space-y-4 flex-1">
+      <div className="space-y-6 flex-1">
         {activities.map((item, index) => {
           const Icon = item.icon;
           return (
-            <div key={item.id} className="relative flex items-start gap-3.5 group">
+            <div key={item.id} className="relative flex items-start gap-4 group">
               {/* Connecting Line */}
               {index !== activities.length - 1 && (
-                <span className="absolute left-5 top-10 bottom-0 w-[1px] bg-slate-800/80 -mb-2" />
+                <span className="absolute left-5 top-10 bottom-[-24px] w-[1px] bg-slate-800/80" />
               )}
 
               {/* Icon Badge */}
@@ -37,14 +37,14 @@ const RecentActivity = () => {
               </div>
 
               {/* Item Content */}
-              <div className="flex-1 flex items-start justify-between min-w-0 pt-0.5">
+              <div className="flex-1 flex flex-col sm:flex-row sm:items-start justify-between min-w-0 pt-0.5 gap-1 sm:gap-4">
                 <div>
                   <h4 className="text-xs font-bold text-white tracking-tight leading-none group-hover:text-purple-400 transition-colors">
                     {item.title}
                   </h4>
-                  <p className="text-[11px] text-slate-400 mt-1">{item.subtitle}</p>
+                  <p className="text-[11px] text-slate-400 mt-1.5">{item.subtitle}</p>
                 </div>
-                <span className="text-[10px] text-slate-500 whitespace-nowrap pl-2">{item.time}</span>
+                <span className="text-[10px] text-slate-500 whitespace-nowrap">{item.time}</span>
               </div>
             </div>
           );

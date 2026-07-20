@@ -6,7 +6,9 @@ import RecentActivity from "../../components/dashboard/RecentActivity";
 
 const Dashboard = () => {
   return (
-    <div className="p-6 space-y-6 bg-[#0d0e12] min-h-screen">
+    // Responsive padding: p-4 on mobile, p-6 on larger screens
+    <div className="p-4 sm:p-6 space-y-6 bg-[#0d0e12] min-h-screen">
+      
       {/* 1. Hero Section */}
       <Hero />
 
@@ -14,13 +16,19 @@ const Dashboard = () => {
       <StatsGrid />
 
       {/* 3. Charts & Activity Grid */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      {/* Grid: 1 col on mobile, 3 cols on large screens */}
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-6">
+        
+        {/* Chart takes 2 columns on large screens */}
         <div className="lg:col-span-2">
           <AnalyticsChart />
         </div>
+        
+        {/* Activity takes 1 column on large screens */}
         <div className="lg:col-span-1">
           <RecentActivity />
         </div>
+        
       </div>
     </div>
   );
