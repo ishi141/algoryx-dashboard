@@ -164,5 +164,5 @@ This project is licensed under the **MIT License**.
 
 **Ishika Choubey**
 
-- GitHub: https://github.com/your-username
-- LinkedIn: https://linkedin.com/in/your-profile
+- GitHub: https://github.com/ishi141
+- LinkedIn: https://www.linkedin.com/in/ishika14/
